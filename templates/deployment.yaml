@@ -1,0 +1,25 @@
+apiVersion: apps/v1              # API version for Deployment resources
+kind: Deployment                 # Kind of resource, here it's a Deployment
+metadata:
+  name: nginx                    # Name of the Deployment
+  labels:                        # Labels for the Deployment itself
+    purpose: deployment-demo     # Purpose label for identification
+    project: roboshop            # Project name
+    app: nginx                   # Application name
+spec:
+  replicas: {{ .Values.deployment.replicas }}   # Number of pod replicas, configurable via values.yaml
+  selector:                       # Selector used by ReplicaSet to match pods
+    matchLabels:                  # Pods must have these labels to be managed by this Deployment
+      purpose: deployment-demo
+      project: roboshop
+      app: nginx
+  template:                       # Pod template for creating pods
+    metadata:
+      labels:                     # Labels applied to the pods created by this Deployment
+        purpose: deployment-demo
+        project: roboshop
+        app: nginx
+    spec:
+      containers:                 # List of containers inside the pod
+      - name: nginx               # Name of the container
+        image: nginx:{{ .Values.deployment.imageVersion }}  # Container image with version from values.yaml

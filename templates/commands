@@ -1,0 +1,17 @@
+# Install the chart (from current folder)
+helm install nginx-demo .
+
+# Upgrade the chart after changes
+helm upgrade nginx-demo .
+
+# Check status of the release
+helm status nginx-demo
+
+# View rollout status of deployment
+kubectl rollout status deployment/nginx
+
+# List release revisions
+helm history nginx-demo
+
+# Rollback to previous revision (e.g., revision 1)
+helm rollback nginx-demo 1
